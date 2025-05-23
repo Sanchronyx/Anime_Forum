@@ -1,9 +1,78 @@
 {% extends "layout.html" %}
-{% block title %}Home - Anime Forum{% endblock %}
+
 {% block content %}
-<div class="card">
-    <h2>Welcome to the Anime Forum!</h2>
-    <p>Discuss, rate, and explore your favorite anime with fans around the world.</p>
-    <a href="/register" class="btn">Join Now</a>
-</div>
+
+<!-- Compact Intro -->
+<section class="anime-section compact-intro">
+  <h1 class="section-title">Welcome to AnimeForum</h1>
+  <p>Your hub to track anime, write reviews, join discussions, and build collections.</p>
+</section>
+
+<hr class="section-divider">
+
+<!-- Top Rated Anime -->
+<section class="anime-section">
+  <h2 class="section-title">Top Rated Anime</h2>
+  <div class="anime-grid">
+    {% for show in top_anime %}
+      <a href="{{ url_for('anime.anime_detail', anime_id=show.id) }}" class="anime-link">
+        <div class="anime-card">
+          <img src="{{ show.image_url }}" alt="{{ show.title }}">
+          <h3>{{ show.title }}</h3>
+          <p>Score: {{ show.score or 'N/A' }}</p>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- Recent Reviews -->
+<section class="anime-section">
+  <h2 class="section-title">Recent Reviews</h2>
+  <div class="anime-grid">
+    {% for review in recent_reviews %}
+      <div class="anime-card">
+        <h3>{{ review.user.username }}</h3>
+        <p><em>{{ review.anime.title }}</em></p>
+        <p>"{{ review.text[:150] }}..."</p>
+        <a href="{{ url_for('review', review_id=review.id) }}">Read more</a>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- Forum Discussions -->
+<section class="anime-section">
+  <h2 class="section-title">Forum Discussions</h2>
+  <div class="anime-grid">
+    {% for thread in recent_threads %}
+      <div class="anime-card">
+        <h3>{{ thread.title }}</h3>
+        <p>Started by: {{ thread.user.username }}</p>
+        <a href="{{ url_for('forum_thread', thread_id=thread.id) }}">Join Discussion</a>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% if current_user.is_authenticated %}
+<hr class="section-divider">
+
+<!-- Collections (Only for Logged In Users) -->
+<section class="anime-section">
+  <h2 class="section-title">My Collections</h2>
+  <div class="anime-grid">
+    <div class="anime-card"><a href="{{ url_for('collection.show_collection', name='favorites') }}">❤️ Favorites</a></div>
+    <div class="anime-card"><a href="{{ url_for('collection.show_collection', name='watching') }}">👀 Watching</a></div>
+    <div class="anime-card"><a href="{{ url_for('collection.show_collection', name='completed') }}">✅ Completed</a></div>
+    <div class="anime-card"><a href="{{ url_for('collection.show_collection', name='dropped') }}">💤 Dropped</a></div>
+    <div class="anime-card"><a href="{{ url_for('collection.show_collection', name='disliked') }}">👎 Disliked</a></div>
+  </div>
+</section>
+{% endif %}
+
 {% endblock %}

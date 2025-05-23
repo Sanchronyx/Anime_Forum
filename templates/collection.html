@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h2>{{ name }} Collection</h2>
+
+<div class="anime-grid">
+  {% for anime in anime_list %}
+    <a href="{{ url_for('anime.anime_id', anime_id=anime.id) }}" class="anime-link">
+      <div class="anime-card">
+        {% if anime.has_image %}
+          <img src="{{ anime.image_url }}" alt="{{ anime.title }}">
+        {% else %}
+          <div class="placeholder-card">No Image</div>
+        {% endif %}
+        <h3>{{ anime.title }}</h3>
+        <p>{{ anime.synopsis[:100] }}...</p>
+      </div>
+    </a>
+  {% else %}
+    <p>You have no anime in this collection yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

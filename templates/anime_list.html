@@ -1,0 +1,45 @@
+{% extends "layout.html" %}
+
+{% block content %}
+  <h2>Browse Anime</h2>
+
+  <div class="anime-grid">
+    {% for show in anime %}
+      <a href="{{ url_for('anime.anime_id', anime_id=show.id) }}" class="anime-link">
+        <div class="anime-card">
+          {% if show.has_image %}
+            <img src="{{ show.image_url }}" alt="{{ show.title }}">
+          {% else %}
+            <div class="placeholder-card">No Image</div>
+          {% endif %}
+
+          <h3>{{ show.title }}</h3>
+          <p class="synopsis">
+            {% if show.synopsis %}
+              {{ show.synopsis[:100] }}...
+            {% else %}
+              <em>No synopsis available.</em>
+            {% endif %}
+          </p>
+          <p>Score: {{ show.score or 'N/A' }}</p>
+          <p>Episodes: {{ show.episodes or '?' }}</p>
+          <p>Status: {{ show.status or 'Unknown' }}</p>
+          <p>Year: {{ show.year or '?' }}</p>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+
+  <div class="pagination">
+    {% if pagination.has_prev %}
+      <a href="{{ url_for('anime.anime_list', page=pagination.prev_num) }}">« Prev</a>
+    {% endif %}
+
+    <span>Page {{ pagination.page }} of {{ pagination.pages }}</span>
+
+    {% if pagination.has_next %}
+      <a href="{{ url_for('anime.anime_list', page=pagination.next_num) }}">Next »</a>
+    {% endif %}
+  </div>
+
+{% endblock %}
