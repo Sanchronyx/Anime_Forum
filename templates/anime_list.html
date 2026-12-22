@@ -32,13 +32,13 @@
 
   <div class="pagination">
     {% if pagination.has_prev %}
-      <a href="{{ url_for('anime.anime_list', page=pagination.prev_num) }}">« Prev</a>
+      <a href="{{ url_for(request.endpoint, q=query|default(None), page=pagination.prev_num) }}">« Prev</a>
     {% endif %}
 
     <span>Page {{ pagination.page }} of {{ pagination.pages }}</span>
 
     {% if pagination.has_next %}
-      <a href="{{ url_for('anime.anime_list', page=pagination.next_num) }}">Next »</a>
+      <a href="{{ url_for(request.endpoint, q=query|default(None), page=pagination.next_num) }}">Next »</a>
     {% endif %}
   </div>
 

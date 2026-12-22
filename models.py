@@ -1,3 +1,4 @@
+from werkzeug.security import check_password_hash
 from flask_sqlalchemy import SQLAlchemy
 from flask_bcrypt import Bcrypt
 from datetime import datetime
@@ -24,7 +25,9 @@ class User(db.Model, UserMixin):
         self.password_hash = bcrypt.generate_password_hash(password).decode('utf-8')
 
     def check_password(self, password):
-        return bcrypt.check_password_hash(self.password_hash, password)
+        if self.password_hash.startswith(("$2a$", "$2b$", "$2y$")):
+            return bcrypt.check_password_hash(self.password_hash, password)
+        return check_password_hash(self.password_hash, password)
 
 class Anime(db.Model):
     id = db.Column(db.Integer, primary_key=True)
